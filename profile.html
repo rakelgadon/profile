@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Card Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 { text-align: center; }
+    .form-group { margin-bottom: 10px; }
+    input, textarea, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+    .profile-card {
+      margin-top: 20px;
+      padding: 15px;
+      border: 3px solid #667eea;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .like-button {
+      margin-top: 10px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    .like-button.liked {
+      background: red;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Profile Card Generator</h1>
+    
+    <div class="form-group">
+      <label>Name:</label>
+      <input type="text" id="name" placeholder="Enter your name">
+    </div>
+    <div class="form-group">
+      <label>Job:</label>
+      <input type="text" id="job" placeholder="Enter your job">
+    </div>
+    <div class="form-group">
+      <label>Bio:</label>
+      <textarea id="bio" placeholder="Write something..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Favorite Color:</label>
+      <input type="color" id="color" value="#667eea">
+    </div>
+
+    <div class="profile-card" id="profileCard">
+      <h2 id="cardName">Your Name</h2>
+      <p id="cardJob">Your Job</p>
+      <p id="cardBio">Your bio will appear here...</p>
+      <button class="like-button" id="likeButton">♡ Like</button>
+      <p id="likeCount">0 likes</p>
+    </div>
+  </div>
+
+  <script>
+    let likes = 0, isLiked = false;
+    const nameInput = document.getElementById("name");
+    const jobInput = document.getElementById("job");
+    const bioInput = document.getElementById("bio");
+    const colorInput = document.getElementById("color");
+    const cardName = document.getElementById("cardName");
+    const cardJob = document.getElementById("cardJob");
+    const cardBio = document.getElementById("cardBio");
+    const profileCard = document.getElementById("profileCard");
+    const likeButton = document.getElementById("likeButton");
+    const likeCount = document.getElementById("likeCount");
+
+    nameInput.addEventListener("input", () => cardName.textContent = nameInput.value || "Your Name");
+    jobInput.addEventListener("input", () => cardJob.textContent = jobInput.value || "Your Job");
+    bioInput.addEventListener("input", () => cardBio.textContent = bioInput.value || "Your bio will appear here...");
+    colorInput.addEventListener("input", () => profileCard.style.borderColor = colorInput.value);
+
+    likeButton.addEventListener("click", () => {
+      isLiked = !isLiked;
+      likes += isLiked ? 1 : -1;
+      likeButton.textContent = isLiked ? "♥ Liked" : "♡ Like";
+      likeButton.classList.toggle("liked", isLiked);
+      likeCount.textContent = `${likes} like${likes !== 1 ? "s" : ""}`;
+    });
+  </script>
+</body>
+</html>
